@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f6f7f5" />
+    <meta name="description" content="Tus documentos del vehículo, organizados y a la mano." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Mi vehículo</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="Mi vehículo, inicio"><span class="brand-mark" aria-hidden="true">✳</span><span>mi vehículo</span></a>
+        <span class="avatar" aria-label="Perfil">M</span>
+      </header>
+
+      <main id="main-content">
+        <section class="screen active" id="screen-inicio" aria-labelledby="greeting">
+          <div class="welcome-row">
+            <div><p class="eyebrow" id="welcome-date">TU GUANTERA DIGITAL</p><h1 id="greeting">Hola, conductor <span>👋</span></h1></div>
+            <button class="icon-button" type="button" data-action="notifications" aria-label="Activar recordatorios" title="Recordatorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="notification-dot"></i></button>
+          </div>
+
+          <article class="vehicle-card">
+            <div class="vehicle-card-top"><span class="vehicle-label"><span class="live-dot"></span> MI VEHÍCULO</span><span class="more-button" aria-hidden="true">•••</span></div>
+            <div class="vehicle-info"><div><h2>Mi vehículo</h2><p>Automóvil · 2021</p></div><div class="plate">ABC <b>123</b></div></div>
+            <div class="vehicle-rule"></div>
+            <div class="vehicle-bottom"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-12a7 7 0 0 0-14 0c0 6.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg> Bogotá, Colombia · ejemplo</span><span>Vehículo de muestra</span></div>
+            <svg class="car-art" viewBox="0 0 240 90" aria-hidden="true"><path d="m24 57 9-20c3-6 8-10 16-12l24-5 19-14c5-4 10-6 18-6h51c10 0 18 4 24 12l13 17 20 7c8 3 13 9 14 17l2 13h-13a18 18 0 0 0-36 0H77a18 18 0 0 0-36 0H22V58c0-1 1-1 2-1Zm50-16h51V10h-30c-5 0-8 1-12 4L74 25Zm61 0h48l-11-15c-3-4-7-6-13-6h-24ZM59 74a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm142 0a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/></svg>
+          </article>
+
+          <section class="section-block" aria-labelledby="status-title">
+            <div class="section-heading"><div><p class="eyebrow">TODO EN ORDEN</p><h2 id="status-title">Estado de tus documentos</h2></div><button class="text-button" type="button" data-tab="documentos">Ver todos <span aria-hidden="true">→</span></button></div>
+            <div class="status-card"><div class="status-icon good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div><div class="status-copy"><strong><span id="valid-count">3</span> documentos vigentes</strong><span>Consulta aquí las próximas fechas de vencimiento.</span></div><span class="status-chevron" aria-hidden="true">›</span></div>
+            <div class="status-card warning-card" id="soon-card"><div class="status-icon warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 4h.01M10.3 3.8 2.5 17.3a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg></div><div class="status-copy"><strong id="soon-title">1 documento por vencer</strong><span id="soon-description">SOAT · vence en 12 días</span></div><button type="button" class="status-chevron open-document" data-id="soat" aria-label="Ver SOAT">›</button></div>
+          </section>
+
+          <section class="section-block preview-block" aria-labelledby="recent-title"><div class="section-heading"><div><p class="eyebrow">ACCESO RÁPIDO</p><h2 id="recent-title">Tus documentos</h2></div><button class="text-button" type="button" data-tab="documentos">Ver todos <span aria-hidden="true">→</span></button></div><div class="document-list compact-list" id="home-documents"></div></section>
+        </section>
+
+        <section class="screen" id="screen-documentos" aria-labelledby="documents-title">
+          <div class="page-intro"><p class="eyebrow">TU GUANTERA DIGITAL</p><h1 id="documents-title">Documentos</h1><p>Todo lo importante, en un solo lugar.</p></div>
+          <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search-input" type="search" placeholder="Buscar documento" aria-label="Buscar documento" /></label>
+          <div class="filter-row" role="group" aria-label="Filtrar documentos"><button class="filter-chip selected" data-filter="Todos">Todos</button><button class="filter-chip" data-filter="Vigentes">Vigentes</button><button class="filter-chip" data-filter="Por vencer">Por vencer</button><button class="filter-chip" data-filter="Vencidos">Vencidos</button></div>
+          <div class="list-summary"><span id="list-count">4 documentos</span><button class="sort-button" data-action="sort">Más próximos <span aria-hidden="true">⌄</span></button></div>
+          <div class="document-list" id="all-documents"></div>
+          <div class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Tus archivos se guardan en este dispositivo.</span></div>
+        </section>
+
+        <section class="screen" id="screen-recordatorios" aria-labelledby="reminders-title">
+          <div class="page-intro"><p class="eyebrow">SIEMPRE A TIEMPO</p><h1 id="reminders-title">Recordatorios</h1><p>Te avisamos antes de cada vencimiento.</p></div>
+          <article class="reminder-banner"><div class="banner-icon">◷</div><div><strong>Sin sorpresas en la vía</strong><p>Recibe un aviso al abrir esta app si algo está por vencer.</p></div><button class="switch" id="reminder-toggle" role="switch" aria-checked="false" aria-label="Activar recordatorios"><span></span></button></article>
+          <div class="section-heading reminder-heading"><div><p class="eyebrow">PRÓXIMOS VENCIMIENTOS</p><h2>Tu calendario</h2></div></div>
+          <div class="timeline" id="timeline"></div>
+          <div class="reminder-footnote"><span>i</span><p>Las notificaciones se muestran al abrir esta app. No se generan mientras está cerrada. Permite los avisos del navegador para recibirlas.</p></div>
+        </section>
+      </main>
+
+      <button class="fab" type="button" data-action="add" aria-label="Agregar documento"><span aria-hidden="true">+</span><span>Agregar documento</span></button>
+      <nav class="bottom-nav" aria-label="Navegación principal"><button class="nav-item active" data-tab="inicio" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg><span>Inicio</span></button><button class="nav-item" data-tab="documentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm7 0v5h5M9 13h6m-6 4h6"/></svg><span>Documentos</span></button><button class="nav-item" data-tab="recordatorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Avisos</span></button></nav>
+    </div>
+
+    <dialog class="modal" id="document-modal" aria-labelledby="modal-title"><form id="document-form"><div class="modal-handle"></div><div class="modal-heading"><div><p class="eyebrow">TU GUANTERA DIGITAL</p><h2 id="modal-title">Agregar documento</h2></div><button class="close-button" type="button" data-action="close-modal" aria-label="Cerrar">×</button></div><label class="field-label" for="doc-type">Tipo de documento</label><select id="doc-type" required><option value="" disabled selected>Selecciona un documento</option><option>SOAT</option><option>Licencia de conducción</option><option>Tarjeta de propiedad</option><option>Revisión técnico-mecánica</option><option>Otro</option></select><label class="field-label" for="doc-name">Nombre o entidad emisora</label><input id="doc-name" type="text" placeholder="Ej. Seguros Bolívar" required maxlength="70" /><label class="field-label" for="doc-expiry">Fecha de vencimiento</label><input id="doc-expiry" type="date" required /><label class="upload-field" for="doc-file"><span class="upload-icon">↑</span><span><strong id="upload-title">Adjunta una foto o PDF</strong><small id="upload-subtitle">Se guarda de forma privada en este dispositivo</small></span><span class="upload-action">Elegir</span><input id="doc-file" type="file" accept="image/*,.pdf" /></label><p class="form-error" id="form-error" role="alert"></p><button class="primary-button" type="submit">Guardar documento <span aria-hidden="true">→</span></button><p class="modal-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Solo tú tienes acceso a tus archivos.</p></form></dialog>
+    <dialog class="modal detail-modal" id="detail-modal" aria-labelledby="detail-title"><div class="modal-handle"></div><div id="detail-body"></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
