@@ -7,13 +7,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 const createId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
-const dateAt = (offset) => { const value = new Date(today); value.setDate(value.getDate() + offset); return value.toISOString().slice(0, 10); };
-const seed = [
-  { id: 'soat', type: 'SOAT', issuer: 'Aseguradora de ejemplo', expiry: dateAt(12), fileId: null, createdAt: Date.now() - 1000 },
-  { id: 'license', type: 'Licencia de conducción', issuer: 'Secretaría de Movilidad', expiry: dateAt(410), fileId: null, createdAt: Date.now() - 2000 },
-  { id: 'property', type: 'Tarjeta de propiedad', issuer: 'RUNT', expiry: dateAt(900), fileId: null, createdAt: Date.now() - 3000 },
-  { id: 'inspection', type: 'Revisión técnico-mecánica', issuer: 'CDA Calle 80', expiry: dateAt(165), fileId: null, createdAt: Date.now() - 4000 },
-];
+const seed = [];
 let documents = readDocuments();
 let filter = 'Todos';
 let search = '';

@@ -1,0 +1,49 @@
+{
+    "expo":  {
+                 "name":  "Mi vehículo",
+                 "slug":  "mi-vehiculo",
+                 "scheme":  "mivehiculo",
+                 "version":  "1.0.0",
+                 "orientation":  "portrait",
+                 "icon":  "./assets/icon.png",
+                 "userInterfaceStyle":  "light",
+                 "plugins":  [
+                                 "expo-router",
+                                 "expo-secure-store",
+                                 "expo-notifications",
+                                 [
+                                     "expo-image-picker",
+                                     {
+                                         "photosPermission":  "Permite elegir la foto de un documento vehicular.",
+                                         "cameraPermission":  "Permite fotografiar tus documentos vehiculares.",
+                                         "microphonePermission":  false
+                                     }
+                                 ],
+                                 "@react-native-community/datetimepicker"
+                             ],
+                 "ios":  {
+                             "supportsTablet":  true,
+                             "bundleIdentifier":  "com.jancktony.mivehiculo",
+                             "infoPlist":  {
+                                               "LSSupportsOpeningDocumentsInPlace":  false,
+                                               "UIFileSharingEnabled":  false
+                                           }
+                         },
+                 "android":  {
+                                 "package":  "com.jancktony.mivehiculo",
+                                 "allowBackup":  false,
+                                 "adaptiveIcon":  {
+                                                      "backgroundColor":  "#236849",
+                                                      "foregroundImage":  "./assets/android-icon-foreground.png",
+                                                      "monochromeImage":  "./assets/android-icon-monochrome.png"
+                                                  },
+                                 "predictiveBackGestureEnabled":  false
+                             },
+                 "web":  {
+                             "favicon":  "./assets/icon.png"
+                         },
+                 "experiments":  {
+                                     "typedRoutes":  true
+                                 }
+             }
+}
